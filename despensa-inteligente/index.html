@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6d45a8"><title>Despensa inteligente</title><link rel="stylesheet" href="./styles.css"></head>
+<body><header class="top"><div class="brand"><span class="logo">✿</span><div><b>Mi despensa</b><small>Ideas ricas con lo que tienes</small></div></div><button id="pantryBtn" class="ghost">Mi despensa <span id="count">0</span></button></header>
+<main><section id="home" class="view"><div class="hero"><div><p class="eyebrow">COCINA CON LO QUE HAY</p><h1>¿Qué te gustaría<br><em>preparar hoy?</em></h1><p>Elige el momento del día y descubre recetas según los alimentos disponibles en casa.</p></div><div class="hero-art">🥑</div></div>
+<div class="meal-grid" id="mealGrid"></div><button id="addRecipeBtn" class="primary add-recipe-btn">+ Agregar receta</button><div class="tip">💜 Las porciones y combinaciones están basadas en el plan nutricional cargado.</div></section>
+<section id="recipes" class="view hidden"><button class="back" id="backHome">← Inicio</button><p class="eyebrow">RECETAS DISPONIBLES</p><h1 id="mealTitle">Desayuno</h1><div class="tabs"><button class="tab active" data-type="Todas">Todas</button><button class="tab" data-type="Normal">Normales</button><button class="tab" data-type="Vegetariana">Vegetarianas</button></div><div id="recipeGrid" class="recipe-grid"></div><div class="results-meta"><span id="recipeCount">0 recetas encontradas</span><span id="pantryHint"></span></div>
+<p id="empty" class="empty hidden">Todavía no encontramos recetas con los ingredientes principales que marcaste. Entra a <b>Mi despensa</b> y marca como disponibles, por ejemplo, arroz y pollo para ver una receta de almuerzo.</p></section>
+<section id="detail" class="view hidden"><button class="back" id="backRecipes">← Recetas</button><div id="recipeDetail"></div></section>
+<section id="pantry" class="view hidden"><button class="back" id="backFromPantry">← Volver</button><div class="pantry-head"><div><p class="eyebrow">INVENTARIO DEL HOGAR</p><h1>Mi despensa</h1><p>Marca lo que hay disponible. Los cambios se comparten al conectar la base de datos.</p></div><strong id="pantryTotal">0 alimentos</strong></div><p id="saveStatus" class="save-status">Los cambios se guardan automáticamente.</p><div class="inventory-stats"><span id="availableTotal">0 disponibles</span></div><form id="addForm"><input id="newFood" placeholder="Agregar alimento..." required><button class="primary">Agregar</button></form><input id="searchFood" class="search" placeholder="Buscar alimento..."><div id="foodList" class="food-list"></div></section>
+<section id="newRecipe" class="view hidden"><button class="back" id="backFromNew">← Inicio</button><p class="eyebrow">TU RECETARIO</p><h1>Agregar receta</h1>
+<form id="recipeForm" class="recipe-form">
+<label>Nombre de la receta<input name="name" required maxlength="80"></label>
+<div class="form-pair"><label>Categoría<select name="meal" required><option value="">Elige una...</option><option>Desayuno</option><option>Almuerzo</option><option>Cena</option><option>Merienda</option></select></label>
+<label>Tipo<select name="type"><option>Normal</option><option>Vegetariana</option></select></label></div>
+<label>Ingredientes (uno por línea)<textarea name="ingredients" rows="5" required></textarea></label>
+<label>Procedimiento (un paso por línea)<textarea name="steps" rows="6" required></textarea></label>
+<label>Foto<input name="photo" type="file" accept="image/*" required></label>
+<img id="photoPreview" class="photo-preview hidden" alt="Vista previa de la foto">
+<p id="formError" class="form-error" role="alert"></p>
+<button class="primary save-recipe">Guardar receta</button>
+</form></section>
+</main><footer>Hecho para cocinar mejor en casa · <span>Despensa inteligente</span></footer>
+<script src="./data.js" defer></script><script src="./app.js" defer></script><script src="./recetas.js" defer></script></body></html>
